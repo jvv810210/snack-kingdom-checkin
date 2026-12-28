@@ -122,6 +122,14 @@
   .info span{color:#5c4a6b;font-size:13.5px;line-height:1.6}
   .warn{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.65;margin:6px 0 14px}
 
+  .map-card{position:relative;z-index:1;margin-top:18px;background:var(--card);border-radius:22px;
+    padding:18px 14px 8px;box-shadow:0 18px 40px rgba(20,4,40,.35)}
+  .map-card h2{margin:0 4px 2px;font-size:19px}
+  .map-card .map-sub{margin:0 4px 6px;color:var(--muted);font-size:13px}
+  .map-node{cursor:pointer}
+  .map-node text{font-size:13px;font-weight:700;fill:#4a3560}
+  .map-node .num{font-size:12px;font-weight:900;fill:#fff}
+  .spot.flash{box-shadow:0 0 0 4px var(--gold),0 12px 30px rgba(20,4,40,.28)}
   .actions{position:relative;z-index:1;display:flex;gap:10px;margin-top:22px}
   .btn{
     flex:1;border:none;border-radius:16px;padding:15px 10px;font-size:15px;font-weight:800;cursor:pointer;
@@ -177,6 +185,12 @@
       <p id="progressText">点任意打卡点盖章，进度自动保存在手机里，退出再进接着打。</p>
       <div class="bar"><i id="barFill"></i></div>
     </div>
+  </section>
+
+  <section class="map-card">
+    <h2>🗺️ 王国路线图</h2>
+    <p class="map-sub">从入口沿编号一条线走完，不回头 · 点站点跳到打卡卡片 · 打过的变绿</p>
+    <div id="routeMap"></div>
   </section>
 
   <section class="floor">
@@ -238,7 +252,7 @@ function render(){
   for (const floor of ["M1","M2"]) {
     const box = document.getElementById("route" + floor);
     box.innerHTML = SPOTS.filter(s => s.floor === floor).map(s => `
-      <article class="spot ${done[s.id] ? "done" : ""}" data-id="${s.id}">
+      <article class="spot ${done[s.id] ? "done" : ""}" data-id="${s.id}" id="spot-${s.id}">
         <div class="stamp">打卡</div>
         <div class="row">
           <div class="icon">${s.icon}</div>
@@ -262,6 +276,7 @@ function render(){
       if (n === SPOTS.length) confetti();
     };
   });
+  renderMap();
   const n = Object.keys(done).length, total = SPOTS.length;
   const pct = Math.round(n / total * 100);
   document.getElementById("pct").textContent = pct + "%";
@@ -273,6 +288,48 @@ function render(){
     n === total ? "14个打卡点全部盖章，零食王国毕业啦，记得去出口直达地铁。" :
     n === 0 ? "点任意打卡点盖章，进度自动保存在手机里，退出再进接着打。" :
     `还剩 ${total - n} 个点，按这条线顺序走不走回头路。`;
+}
+
+function shortName(s){
+  return s.name.split("·")[0].trim().replace("雀神争霸赛","雀神争霸").slice(0,7);
+}
+function renderMap(){
+  const W = 340, stepY = 44, top = 34;
+  const H = top + stepY * (SPOTS.length - 1) + 40;
+  const pts = SPOTS.map((s,i) => ({ s, i, x: i % 2 === 0 ? 78 : 262, y: top + i * stepY }));
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length; i++){
+    const a = pts[i-1], b = pts[i], my = (a.y + b.y) / 2;
+    d += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`;
+  }
+  const nodes = pts.map(({s,i,x,y}) => {
+    const isDone = !!done[s.id];
+    const labelX = i % 2 === 0 ? x + 24 : x - 24;
+    const anchor = i % 2 === 0 ? "start" : "end";
+    return `<g class="map-node" data-goto="${s.id}">
+      <circle cx="${x}" cy="${y}" r="15" fill="${isDone ? "#12c2b8" : "#ff5d8f"}" stroke="#fff" stroke-width="3"/>
+      <text class="num" x="${x}" y="${y + 4}" text-anchor="middle">${isDone ? "✓" : i + 1}</text>
+      <text x="${labelX}" y="${y + 5}" text-anchor="${anchor}">${s.icon} ${shortName(s)}</text>
+    </g>`;
+  }).join("");
+  document.getElementById("routeMap").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="零食王国打卡路线图">
+      <defs><linearGradient id="routeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#12c2b8"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#ff5d8f"/>
+      </linearGradient></defs>
+      <text x="78" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#7b2ff7">🚪 入口</text>
+      <path d="${d}" fill="none" stroke="url(#routeGrad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/>
+      ${nodes}
+    </svg>`;
+  document.querySelectorAll(".map-node").forEach(el => {
+    el.onclick = () => {
+      const card = document.getElementById("spot-" + el.dataset.goto);
+      if (!card) return;
+      card.scrollIntoView({behavior:"smooth", block:"center"});
+      card.classList.add("flash");
+      setTimeout(() => card.classList.remove("flash"), 1400);
+    };
+  });
 }
 
 let toastTimer = null;
