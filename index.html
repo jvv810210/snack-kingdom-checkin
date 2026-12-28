@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>零食王国 · 打卡行程 | Snack Kingdom 长沙</title>
+<meta name="description" content="全球最大零食店「零食王国」长沙芙蓉广场打卡行程：官方探索路径、盖章打卡、进度保存。">
+<style>
+  :root{
+    --ink:#2b1035; --paper:#fff8ee; --gold:#f5b942; --gold2:#ffd97a;
+    --pink:#ff5d8f; --purple:#7b2ff7; --teal:#12c2b8; --red:#ff4d4d;
+    --card:rgba(255,255,255,.92); --muted:#7a6a86; --safe:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(255,93,143,.45), transparent 60%),
+      radial-gradient(800px 520px at -10% 12%, rgba(18,194,184,.35), transparent 60%),
+      radial-gradient(700px 600px at 50% 115%, rgba(245,185,66,.40), transparent 60%),
+      linear-gradient(180deg,#1d0b2e 0%,#3a1160 34%,#6d1b7a 58%,#a4136e 82%,#d6336c 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px calc(120px + var(--safe))}
+  /* floating candies */
+  .candy{position:fixed;font-size:26px;opacity:.55;pointer-events:none;z-index:0;animation:floaty 7s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(10deg)}}
+  @media (prefers-reduced-motion:reduce){.candy{animation:none}}
+
+  /* hero */
+  .hero{position:relative;z-index:1;text-align:center;padding:44px 6px 8px;color:#fff}
+  .crown{font-size:54px;line-height:1;filter:drop-shadow(0 8px 18px rgba(245,185,66,.55));animation:floaty 5s ease-in-out infinite}
+  .eyebrow{letter-spacing:.42em;font-size:11px;color:var(--gold2);margin:14px 0 6px;text-indent:.42em}
+  h1{
+    margin:0;font-size:clamp(44px,13vw,64px);line-height:1.08;font-weight:900;letter-spacing:.04em;
+    background:linear-gradient(92deg,#ffe9a8,#f5b942 30%,#ff8fb3 62%,#fff3d6);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 42px rgba(245,185,66,.25);
+  }
+  .hero .sub{margin:10px 0 0;font-size:15px;color:rgba(255,255,255,.88)}
+  .hero .sub b{color:var(--gold2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 4px}
+  .chip{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;
+    padding:7px 13px;border-radius:999px;font-size:13px;backdrop-filter:blur(8px);
+  }
+  .chip b{color:var(--gold2)}
+
+  /* progress */
+  .progress-card{
+    position:relative;z-index:1;margin:22px 0 6px;background:var(--card);border-radius:22px;
+    padding:16px 18px;box-shadow:0 18px 40px rgba(20,4,40,.35);
+    display:flex;align-items:center;gap:16px;
+  }
+  .ring{position:relative;width:74px;height:74px;flex:0 0 74px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;color:var(--purple)}
+  .progress-card h2{margin:0 0 4px;font-size:17px}
+  .progress-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+  .bar{height:9px;border-radius:99px;background:#f1e4f5;overflow:hidden;margin-top:9px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--pink));transition:width .5s ease}
+
+  /* sections */
+  .floor{position:relative;z-index:1;margin-top:30px}
+  .floor-head{display:flex;align-items:center;gap:12px;color:#fff;margin:0 2px 14px}
+  .floor-badge{
+    font-weight:900;font-size:15px;padding:7px 14px;border-radius:12px;color:#3a1160;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 8px 20px rgba(245,185,66,.4);
+  }
+  .floor-head h2{margin:0;font-size:21px;letter-spacing:.03em}
+  .floor-head span{color:rgba(255,255,255,.75);font-size:13px}
+
+  .route{position:relative;margin-left:25px;padding-left:26px}
+  .route::before{
+    content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;
+    background:repeating-linear-gradient(180deg,rgba(255,255,255,.85) 0 8px,transparent 8px 16px);
+  }
+  .spot{
+    position:relative;background:var(--card);border-radius:20px;padding:16px 16px 14px;margin-bottom:14px;
+    box-shadow:0 12px 30px rgba(20,4,40,.28);cursor:pointer;user-select:none;
+    transition:transform .15s ease, box-shadow .15s ease;overflow:hidden;
+  }
+  .spot:active{transform:scale(.985)}
+  .spot::before{
+    content:"";position:absolute;left:-33px;top:26px;width:15px;height:15px;border-radius:50%;
+    background:#fff;border:4px solid var(--pink);box-shadow:0 0 0 4px rgba(255,93,143,.25);z-index:1;
+  }
+  .spot.done::before{background:var(--teal);border-color:#fff;box-shadow:0 0 0 4px rgba(18,194,184,.35)}
+  .spot .row{display:flex;gap:13px;align-items:flex-start}
+  .icon{
+    flex:0 0 54px;width:54px;height:54px;border-radius:16px;font-size:29px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(140deg,#fff1d6,#ffe0ec);border:1px solid #ffd9e8;
+  }
+  .spot h3{margin:1px 0 4px;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;color:#fff;background:var(--pink)}
+  .tag.eat{background:var(--red)} .tag.shop{background:var(--purple)} .tag.go{background:var(--teal)}
+  .spot p{margin:0;color:#5c4a6b;font-size:14px;line-height:1.6}
+  .spot .tip{margin-top:8px;font-size:12.5px;color:#9a7b1e;background:#fff6dd;border:1px dashed #f0d48a;border-radius:10px;padding:7px 10px;line-height:1.55}
+  .stamp{
+    position:absolute;right:12px;top:12px;width:64px;height:64px;border-radius:50%;
+    border:3px solid var(--red);color:var(--red);font-weight:900;font-size:15px;letter-spacing:.18em;text-indent:.18em;
+    display:flex;align-items:center;justify-content:center;transform:rotate(-14deg) scale(2.4);opacity:0;pointer-events:none;
+    background:rgba(255,255,255,.35);
+  }
+  .spot.done .stamp{animation:stampIn .32s ease forwards}
+  @keyframes stampIn{to{transform:rotate(-14deg) scale(1);opacity:.92}}
+  .spot.done h3{color:#8a7a99}
+  .checkline{margin-top:11px;font-size:13px;font-weight:700;color:var(--pink)}
+  .spot.done .checkline{color:var(--teal)}
+
+  /* info */
+  .info{position:relative;z-index:1;margin-top:32px;background:var(--card);border-radius:22px;padding:20px 18px 8px;box-shadow:0 18px 40px rgba(20,4,40,.35)}
+  .info h2{margin:0 0 6px;font-size:19px}
+  .info .item{display:flex;gap:12px;padding:12px 0;border-top:1px solid #f3e7f7}
+  .info .item:first-of-type{border-top:none}
+  .info .ic{font-size:22px;flex:0 0 30px;text-align:center}
+  .info b{display:block;font-size:15px;margin-bottom:2px}
+  .info span{color:#5c4a6b;font-size:13.5px;line-height:1.6}
+  .warn{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.65;margin:6px 0 14px}
+
+  .actions{position:relative;z-index:1;display:flex;gap:10px;margin-top:22px}
+  .btn{
+    flex:1;border:none;border-radius:16px;padding:15px 10px;font-size:15px;font-weight:800;cursor:pointer;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));color:#4a2b00;box-shadow:0 12px 26px rgba(245,185,66,.4);
+  }
+  .btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+  footer{position:relative;z-index:1;text-align:center;color:rgba(255,255,255,.75);font-size:12.5px;line-height:1.8;margin-top:30px}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + var(--safe));transform:translate(-50%,80px);z-index:60;
+    background:#2b1035;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;
+    box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .35s ease;white-space:nowrap;
+  }
+  .toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<span class="candy" style="left:4%;top:9%">🍬</span>
+<span class="candy" style="right:5%;top:16%;animation-delay:1.2s">🍭</span>
+<span class="candy" style="left:7%;top:52%;animation-delay:2s">🧁</span>
+<span class="candy" style="right:6%;top:64%;animation-delay:.6s">🍩</span>
+<span class="candy" style="left:3%;top:84%;animation-delay:1.6s">🍫</span>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="crown">👑</div>
+    <div class="eyebrow">SNACK KINGDOM · CHANGSHA</div>
+    <h1>零食王国</h1>
+    <p class="sub">全球最大零食店 · 吉尼斯世界纪录认证<br>长沙芙蓉广场 · <b>打卡行程</b></p>
+    <div class="chips">
+      <span class="chip">🏟️ <b>1.2万㎡</b> · 30个篮球场</span>
+      <span class="chip">🌍 <b>70国</b> · 3.5万款零食</span>
+      <span class="chip">🎟️ <b>免门票</b> · 自由进出</span>
+      <span class="chip">🕙 <b>10:00–22:30</b></span>
+    </div>
+  </header>
+
+  <section class="progress-card">
+    <div class="ring">
+      <svg width="74" height="74" viewBox="0 0 74 74">
+        <circle cx="37" cy="37" r="32" fill="none" stroke="#f1e4f5" stroke-width="8"/>
+        <circle id="ringFg" cx="37" cy="37" r="32" fill="none" stroke="url(#grad)" stroke-width="8"
+          stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201"/>
+        <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#12c2b8"/><stop offset=".55" stop-color="#f5b942"/><stop offset="1" stop-color="#ff5d8f"/>
+        </linearGradient></defs>
+      </svg>
+      <div class="pct" id="pct">0%</div>
+    </div>
+    <div style="flex:1">
+      <h2 id="progressTitle">王国探险进度</h2>
+      <p id="progressText">点任意打卡点盖章，进度自动保存在手机里，退出再进接着打。</p>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+  </section>
+
+  <section class="floor">
+    <div class="floor-head"><span class="floor-badge">前半程</span><h2>进门打卡线</h2><span>按官方探索路径，不走回头路</span></div>
+    <div class="route" id="routeM1"></div>
+  </section>
+
+  <section class="floor">
+    <div class="floor-head"><span class="floor-badge">后半程</span><h2>逛吃收官线</h2><span>最后出口直达地铁</span></div>
+    <div class="route" id="routeM2"></div>
+  </section>
+
+  <section class="info">
+    <h2>🧭 出发前须知</h2>
+    <div class="item"><div class="ic">📍</div><div><b>地址</b><span>长沙市芙蓉区芙蓉广场西南角，导航直接搜「零食王国」。</span></div></div>
+    <div class="item"><div class="ic">🚇</div><div><b>地铁最方便</b><span>2号线芙蓉广场站下车，步行约300米；逛完出口直达地铁站，不用原路返回。</span></div></div>
+    <div class="item"><div class="ic">🚌</div><div><b>公交 / 自驾</b><span>117、118、317路到芙蓉广场站，步行约200米；自驾停芙蓉广场周边停车场。</span></div></div>
+    <div class="item"><div class="ic">🕙</div><div><b>营业时间</b><span>10:00–22:30，全程不设门票、无强制消费，试吃打卡拍照都免费，购物自愿。</span></div></div>
+    <div class="item"><div class="ic">🎒</div><div><b>游客服务</b><span>服务中心可寄存行李和宠物，还有免费矿泉水，拖着行李箱来也不怕。</span></div></div>
+    <div class="warn">⚠️ <b>避开人潮：</b>开业后五一假期曾一天涌入约5万人。工作日10:00–11:00刚开门或14:00–16:00去，排队约20–30分钟；周末节假日请9:30前到门口抢第一波，否则排队几小时起步。</div>
+  </section>
+
+  <div class="actions">
+    <button class="btn" id="btnShare">📋 复制打卡清单</button>
+    <button class="btn ghost" id="btnReset">重置进度</button>
+  </div>
+
+  <footer>
+    零食王国 · 鸣鸣很忙集团 · 长沙芙蓉广场<br>
+    打卡点顺序按探店路线整理，现场以实际布局为准 🍬
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SPOTS = [
+  {floor:"M1", id:"tunnel", icon:"🌈", name:"零食长廊 · 彩虹隧道", tag:"入口", tagCls:"go", desc:"进门第一眼就是它，两侧和头顶铺满膨化食品包装，像穿过时空隧道进王国。", tip:"光线最好的一站，广角站在正中间拍纵深，开篇大片。"},
+  {floor:"M1", id:"jay", icon:"🎤", name:"范特西棒棒糖墙", tag:"必拍", tagCls:"", desc:"7.6万颗棒棒糖拼出周杰伦《范特西》专辑封面，官方路径的第一站打卡，杰迷狂喜。", tip:"凑近看全是真棒棒糖，退远了封面才完整，两个距离各拍一张。"},
+  {floor:"M1", id:"noodle", icon:"🍜", name:"泡面之城", tag:"必拍", tagCls:"", desc:"3500多种泡面铺满整面墙，从红烧牛肉面到各国限定款，密密麻麻全是视觉冲击。", tip:"找找你家乡的那一款，顺手带一包没吃过的地域限定。"},
+  {floor:"M1", id:"global", icon:"🌍", name:"全球零食站", tag:"必逛", tagCls:"shop", desc:"一次性解锁近20个国家的可乐和多口味乐事薯片，薯片墙就在这一带。", tip:"挑一瓶没喝过的国家限定可乐，后面试吃区配着喝。"},
+  {floor:"M1", id:"bread", icon:"🍞", name:"面包墙", tag:"必拍", tagCls:"", desc:"一整面墙的巨型面包，凑近还能闻到香气，视觉和嗅觉一起暴击。", tip:"和薯片墙是邻居，一次拍完不用回头。"},
+  {floor:"M1", id:"cart", icon:"🛒", name:"巨型购物车", tag:"必拍", tagCls:"", desc:"堆满巨型零食模型的购物车，站在旁边一秒穿越到小人国。", tip:"蹲下仰拍，反差感最强。"},
+  {floor:"M1", id:"ip", icon:"🧸", name:"品牌IP乐园", tag:"必拍", tagCls:"", desc:"MM豆、旺旺、盼盼等60多个零食品牌IP人偶和装置集合，童年回忆大集合。", tip:"找你小时候最爱吃的那个品牌合影。"},
+  {floor:"M2", id:"big", icon:"🧋", name:"零食很大", tag:"必拍", tagCls:"", desc:"1米高的巨型零食和巨型饮品装置，人站在旁边显得特别小，错位照随便拍。", tip:"和下一站「零食很小」是尺度反差组合，连着逛。"},
+  {floor:"M2", id:"small", icon:"🔍", name:"零食很小", tag:"必逛", tagCls:"shop", desc:"拇指大小的迷你零食挂件，精致到想全部带走，适合当纪念品。", tip:"挑一个最小的，和刚才的巨型零食拼一张对比图。"},
+  {floor:"M2", id:"pipes", icon:"🍬", name:"多巴胺糖果管道", tag:"必拍", tagCls:"", desc:"34根透明管道装着约50万颗糖果，五彩斑斓，梦幻又治愈。", tip:"站在管道下方仰拍，糖果像瀑布一样落下来。"},
+  {floor:"M2", id:"taste", icon:"😋", name:"试吃区", tag:"必吃", tagCls:"eat", desc:"全天候试吃，全球零食先尝后买，只带嘴巴也能吃遍王国。", tip:"空腹来！试吃一圈基本半饱，好吃的再回头拿。"},
+  {floor:"M2", id:"museum", icon:"🏛️", name:"零食博物馆", tag:"必逛", tagCls:"shop", desc:"零食历史和老包装展陈，看看小时候吃的那包还在不在。", tip:"适合慢慢逛，拍照记得关闪光灯。"},
+  {floor:"M2", id:"game", icon:"🀄", name:"雀神争霸赛 · 文创区", tag:"必逛", tagCls:"shop", desc:"互动游戏区加零食主题文创，逛到最后停下来玩一把，顺手带件纪念品。", tip:"打卡盖章兑换周边也留意这一带。"},
+  {floor:"M2", id:"exit", icon:"🚇", name:"出口直达地铁", tag:"收官", tagCls:"go", desc:"逛完不用原路返回，出口直接连通地铁站，拎着战利品无缝撤退。", tip:"结账前先确认袋子够装，3.5万款真的很容易买多。"}
+];
+const KEY = "snackKingdomCheckinV1";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { done = {}; }
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} }
+
+function render(){
+  for (const floor of ["M1","M2"]) {
+    const box = document.getElementById("route" + floor);
+    box.innerHTML = SPOTS.filter(s => s.floor === floor).map(s => `
+      <article class="spot ${done[s.id] ? "done" : ""}" data-id="${s.id}">
+        <div class="stamp">打卡</div>
+        <div class="row">
+          <div class="icon">${s.icon}</div>
+          <div>
+            <h3>${s.name}<span class="tag ${s.tagCls}">${s.tag}</span></h3>
+            <p>${s.desc}</p>
+            <div class="tip">💡 ${s.tip}</div>
+            <div class="checkline">${done[s.id] ? "✅ 已打卡 · 再点取消" : "👆 点这里盖章打卡"}</div>
+          </div>
+        </div>
+      </article>`).join("");
+  }
+  document.querySelectorAll(".spot").forEach(el => {
+    el.onclick = () => {
+      const id = el.dataset.id;
+      done[id] = !done[id];
+      if (!done[id]) delete done[id];
+      save(); render();
+      const n = Object.keys(done).length;
+      if (done[id]) toast(n === SPOTS.length ? "👑 全部打卡完成，王国征服者！" : `✅ 已打卡 ${n}/${SPOTS.length}`);
+      if (n === SPOTS.length) confetti();
+    };
+  });
+  const n = Object.keys(done).length, total = SPOTS.length;
+  const pct = Math.round(n / total * 100);
+  document.getElementById("pct").textContent = pct + "%";
+  document.getElementById("barFill").style.width = pct + "%";
+  document.getElementById("ringFg").style.strokeDashoffset = String(201 - 201 * n / total);
+  document.getElementById("progressTitle").textContent =
+    n === 0 ? "王国探险进度" : n === total ? "👑 王国征服者！" : `已打卡 ${n} / ${total} 个点`;
+  document.getElementById("progressText").textContent =
+    n === total ? "14个打卡点全部盖章，零食王国毕业啦，记得去出口直达地铁。" :
+    n === 0 ? "点任意打卡点盖章，进度自动保存在手机里，退出再进接着打。" :
+    `还剩 ${total - n} 个点，按这条线顺序走不走回头路。`;
+}
+
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function confetti(){
+  const cv = document.getElementById("confetti"), ctx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const colors = ["#f5b942","#ff5d8f","#12c2b8","#7b2ff7","#ffd97a"];
+  const parts = Array.from({length:140}, () => ({
+    x: Math.random()*cv.width, y: -20 - Math.random()*cv.height*.4,
+    w: 6+Math.random()*7, h: 8+Math.random()*9,
+    vy: 2.4+Math.random()*3.2, vx: -1.4+Math.random()*2.8,
+    rot: Math.random()*Math.PI, vr: -.12+Math.random()*.24,
+    c: colors[Math.floor(Math.random()*colors.length)]
+  }));
+  const t0 = performance.now();
+  (function frame(t){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for (const p of parts){
+      p.y += p.vy; p.x += p.vx; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+    }
+    if (t - t0 < 3400) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,cv.width,cv.height);
+  })(t0);
+}
+
+document.getElementById("btnReset").onclick = () => {
+  if (!confirm("确定要清空全部打卡进度吗？")) return;
+  done = {}; save(); render(); toast("进度已重置，重新出发 🍬");
+};
+document.getElementById("btnShare").onclick = async () => {
+  const n = Object.keys(done).length;
+  const lines = SPOTS.map(s => `${done[s.id] ? "✅" : "⬜"} [${s.floor}] ${s.icon} ${s.name}`).join("\n");
+  const text = `👑 零食王国打卡行程（长沙芙蓉广场）${n}/${SPOTS.length}\n${lines}\n🚇 地铁2号线芙蓉广场站 · 10:00–22:30 · 免门票`;
+  try { await navigator.clipboard.writeText(text); toast("📋 清单已复制，发给同行的人吧"); }
+  catch(e){ toast("复制失败，长按页面手动分享吧"); }
+};
+
+render();
+</script>
+</body>
+</html>
