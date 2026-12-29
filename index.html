@@ -227,11 +227,6 @@
     </ol>
   </section>
 
-  <section class="map-card">
-    <h2>🗺️ 王国路线图</h2>
-    <p class="map-sub">从入口沿编号一条线走完，不回头 · 点站点跳到打卡卡片 · 打过的变绿</p>
-    <div id="routeMap"></div>
-  </section>
 
   <section class="floor">
     <div class="floor-head"><span class="floor-badge">前半程</span><h2>进门打卡线</h2><span>按官方探索路径，不走回头路</span></div>
@@ -271,13 +266,13 @@ const SPOTS = [
   {floor:"M1", id:"jay", photo:"assets/lollipop-wall.jpg", icon:"🎤", name:"范特西棒棒糖墙", tag:"必拍", tagCls:"", desc:"7.6万颗棒棒糖拼出周杰伦《范特西》专辑封面，官方路径的第一站打卡，杰迷狂喜。", tip:"凑近看全是真棒棒糖，退远了封面才完整，两个距离各拍一张。"},
   {floor:"M1", id:"noodle", photo:"assets/noodle-city.jpg", icon:"🍜", name:"泡面之城", tag:"必拍", tagCls:"", desc:"3500多种泡面铺满整面墙，从红烧牛肉面到各国限定款，密密麻麻全是视觉冲击。", tip:"找找你家乡的那一款，顺手带一包没吃过的地域限定。"},
   {floor:"M1", id:"global", photo:"assets/snack-wall.jpg", icon:"🌍", name:"全球零食站", tag:"必逛", tagCls:"shop", desc:"一次性解锁近20个国家的可乐和多口味乐事薯片，薯片墙就在这一带。", tip:"挑一瓶没喝过的国家限定可乐，后面试吃区配着喝。"},
-  {floor:"M1", id:"bread", icon:"🍞", name:"面包墙", tag:"必拍", tagCls:"", desc:"一整面墙的巨型面包，凑近还能闻到香气，视觉和嗅觉一起暴击。", tip:"和薯片墙是邻居，一次拍完不用回头。"},
-  {floor:"M1", id:"cart", icon:"🛒", name:"巨型购物车", tag:"必拍", tagCls:"", desc:"堆满巨型零食模型的购物车，站在旁边一秒穿越到小人国。", tip:"蹲下仰拍，反差感最强。"},
+  {floor:"M1", id:"bread", photo:"assets/bread-wall.jpg", icon:"🍞", name:"面包墙", tag:"必拍", tagCls:"", desc:"一整面墙的巨型面包，凑近还能闻到香气，视觉和嗅觉一起暴击。", tip:"和薯片墙是邻居，一次拍完不用回头。"},
+  {floor:"M1", id:"cart", photo:"assets/giant-cart.jpg", icon:"🛒", name:"巨型购物车", tag:"必拍", tagCls:"", desc:"堆满巨型零食模型的购物车，站在旁边一秒穿越到小人国。", tip:"蹲下仰拍，反差感最强。"},
   {floor:"M1", id:"ip", photo:"assets/brand-wall.jpg", icon:"🧸", name:"品牌IP乐园", tag:"必拍", tagCls:"", desc:"MM豆、旺旺、盼盼等60多个零食品牌IP人偶和装置集合，童年回忆大集合。", tip:"找你小时候最爱吃的那个品牌合影。"},
   {floor:"M2", id:"big", photo:"assets/giant-drinks.jpg", icon:"🧋", name:"零食很大", tag:"必拍", tagCls:"", desc:"1米高的巨型零食和巨型饮品装置，人站在旁边显得特别小，错位照随便拍。", tip:"和下一站「零食很小」是尺度反差组合，连着逛。"},
   {floor:"M2", id:"small", icon:"🔍", name:"零食很小", tag:"必逛", tagCls:"shop", desc:"拇指大小的迷你零食挂件，精致到想全部带走，适合当纪念品。", tip:"挑一个最小的，和刚才的巨型零食拼一张对比图。"},
   {floor:"M2", id:"pipes", photo:"assets/candy-pipes.jpg", icon:"🍬", name:"多巴胺糖果管道", tag:"必拍", tagCls:"", desc:"34根透明管道装着约50万颗糖果，五彩斑斓，梦幻又治愈。", tip:"站在管道下方仰拍，糖果像瀑布一样落下来。"},
-  {floor:"M2", id:"taste", icon:"😋", name:"试吃区", tag:"必吃", tagCls:"eat", desc:"全天候试吃，全球零食先尝后买，只带嘴巴也能吃遍王国。", tip:"空腹来！试吃一圈基本半饱，好吃的再回头拿。"},
+  {floor:"M2", id:"taste", photo:"assets/tasting.jpg", icon:"😋", name:"试吃区", tag:"必吃", tagCls:"eat", desc:"全天候试吃，全球零食先尝后买，只带嘴巴也能吃遍王国。", tip:"空腹来！试吃一圈基本半饱，好吃的再回头拿。"},
   {floor:"M2", id:"museum", icon:"🏛️", name:"零食博物馆", tag:"必逛", tagCls:"shop", desc:"零食历史和老包装展陈，看看小时候吃的那包还在不在。", tip:"适合慢慢逛，拍照记得关闪光灯。"},
   {floor:"M2", id:"game", icon:"🀄", name:"雀神争霸赛 · 文创区", tag:"必逛", tagCls:"shop", desc:"互动游戏区加零食主题文创，逛到最后停下来玩一把，顺手带件纪念品。", tip:"打卡盖章兑换周边也留意这一带。"},
   {floor:"M2", id:"exit", icon:"🚇", name:"出口直达地铁", tag:"收官", tagCls:"go", desc:"逛完不用原路返回，出口直接连通地铁站，拎着战利品无缝撤退。", tip:"结账前先确认袋子够装，3.5万款真的很容易买多。"}
@@ -317,7 +312,7 @@ function render(){
       if (n === SPOTS.length) confetti();
     };
   });
-  renderMap();
+  
   const n = Object.keys(done).length, total = SPOTS.length;
   const pct = Math.round(n / total * 100);
   document.getElementById("pct").textContent = pct + "%";
@@ -331,47 +326,6 @@ function render(){
     `还剩 ${total - n} 个点，按这条线顺序走不走回头路。`;
 }
 
-function shortName(s){
-  return s.name.split("·")[0].trim().replace("雀神争霸赛","雀神争霸").slice(0,7);
-}
-function renderMap(){
-  const W = 340, stepY = 44, top = 34;
-  const H = top + stepY * (SPOTS.length - 1) + 40;
-  const pts = SPOTS.map((s,i) => ({ s, i, x: i % 2 === 0 ? 78 : 262, y: top + i * stepY }));
-  let d = `M ${pts[0].x} ${pts[0].y}`;
-  for (let i = 1; i < pts.length; i++){
-    const a = pts[i-1], b = pts[i], my = (a.y + b.y) / 2;
-    d += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`;
-  }
-  const nodes = pts.map(({s,i,x,y}) => {
-    const isDone = !!done[s.id];
-    const labelX = i % 2 === 0 ? x + 24 : x - 24;
-    const anchor = i % 2 === 0 ? "start" : "end";
-    return `<g class="map-node" data-goto="${s.id}">
-      <circle cx="${x}" cy="${y}" r="15" fill="${isDone ? "#12c2b8" : "#ff5d8f"}" stroke="#fff" stroke-width="3"/>
-      <text class="num" x="${x}" y="${y + 4}" text-anchor="middle">${isDone ? "✓" : i + 1}</text>
-      <text x="${labelX}" y="${y + 5}" text-anchor="${anchor}">${s.icon} ${shortName(s)}</text>
-    </g>`;
-  }).join("");
-  document.getElementById("routeMap").innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="零食王国打卡路线图">
-      <defs><linearGradient id="routeGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#12c2b8"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#ff5d8f"/>
-      </linearGradient></defs>
-      <text x="78" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#7b2ff7">🚪 入口</text>
-      <path d="${d}" fill="none" stroke="url(#routeGrad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/>
-      ${nodes}
-    </svg>`;
-  document.querySelectorAll(".map-node").forEach(el => {
-    el.onclick = () => {
-      const card = document.getElementById("spot-" + el.dataset.goto);
-      if (!card) return;
-      card.scrollIntoView({behavior:"smooth", block:"center"});
-      card.classList.add("flash");
-      setTimeout(() => card.classList.remove("flash"), 1400);
-    };
-  });
-}
 
 let toastTimer = null;
 function toast(msg){
