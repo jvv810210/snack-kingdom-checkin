@@ -381,7 +381,7 @@ render();
   var map=L.map("amap",{scrollWheelZoom:true}).setView([28.1962,112.9820],16);
   L.tileLayer("https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
     {subdomains:["1","2","3","4"],maxZoom:18,attribution:"© 高德地图"}).addTo(map);
-  L.marker([28.1962,112.9820]).addTo(map).bindPopup("<b>零食王国</b><br>芙蓉广场西南角 · 2号线芙蓉广场站3号口步行约300米").openPopup();
+  L.marker([28.1962,112.9820],{icon:L.divIcon({className:"",html:'<div style="width:26px;height:26px;background:#e61e3c;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 8px rgba(0,0,0,.4)"></div>',iconSize:[26,26],iconAnchor:[13,26],popupAnchor:[0,-26]})}).addTo(map).bindPopup("<b>零食王国</b><br>芙蓉广场西南角 · 2号线芙蓉广场站3号口步行约300米").openPopup();
 })();
 </script>
 </body>
