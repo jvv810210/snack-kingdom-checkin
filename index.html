@@ -111,6 +111,7 @@
   .tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;color:#fff;background:var(--pink)}
   .tag.eat{background:var(--red)} .tag.shop{background:var(--purple)} .tag.go{background:var(--teal)}
   .spot p{margin:0;color:#5c4a6b;font-size:14px;line-height:1.6}
+  .spot .photo{width:100%;border-radius:14px;margin-top:10px;display:block}
   .spot .tip{margin-top:8px;font-size:12.5px;color:#9a7b1e;background:#fff6dd;border:1px dashed #f0d48a;border-radius:10px;padding:7px 10px;line-height:1.55}
   .stamp{
     position:absolute;right:12px;top:12px;width:64px;height:64px;border-radius:50%;
@@ -209,24 +210,6 @@
     </div>
   </section>
 
-  <section class="gallery">
-    <h2>📸 王国实拍</h2>
-    <p class="gsub">开业报道里的真实场面，先看看长什么样，到了现场照着找。</p>
-    <figure>
-      <img src="assets/snack-tunnel.jpg" alt="零食长廊·彩虹隧道实拍" loading="lazy">
-      <figcaption><b>零食长廊 · 彩虹隧道</b>——第 1 站，整条拱廊被全球零食铺满，开业时人挤人拍照。</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/giant-drinks.jpg" alt="巨型饮料瓶与零食墙实拍" loading="lazy">
-      <figcaption><b>巨型饮料瓶</b>——雪碧、可乐放大成一人多高，背后整面墙都是零食包装。</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/brand-wall.jpg" alt="品牌IP乐园招牌墙实拍" loading="lazy">
-      <figcaption><b>品牌 IP 乐园</b>——第 7 站，60 多个品牌的招牌层层叠叠堆满一面墙。</figcaption>
-    </figure>
-    <p class="credit">图片来源：<a href="https://www.furongnews.cn/nograb/646048/65/15859444.html" target="_blank" rel="noopener">芙蓉新闻网</a>、<a href="https://jdonline.com.hk/content_104490.html" target="_blank" rel="noopener">jdonline</a> 开业报道，仅作个人行程参考。</p>
-  </section>
-
   <section class="map-card">
     <h2>📍 地图路线 · 怎么去</h2>
     <p class="map-sub">长沙芙蓉广场西南角 · 五一大道与芙蓉中路立交桥下 · 地铁2号线芙蓉广场站</p>
@@ -277,23 +260,23 @@
 
   <footer>
     零食王国 · 鸣鸣很忙集团 · 长沙芙蓉广场<br>
-    打卡点顺序按探店路线整理，现场以实际布局为准 🍬
+    打卡点顺序按探店路线整理，现场以实际布局为准 🍬<br>卡片实拍图来自芙蓉新闻网、新湖南、jdonline 等开业报道，仅作个人行程参考
   </footer>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
 const SPOTS = [
-  {floor:"M1", id:"tunnel", icon:"🌈", name:"零食长廊 · 彩虹隧道", tag:"入口", tagCls:"go", desc:"进门第一眼就是它，两侧和头顶铺满膨化食品包装，像穿过时空隧道进王国。", tip:"光线最好的一站，广角站在正中间拍纵深，开篇大片。"},
-  {floor:"M1", id:"jay", icon:"🎤", name:"范特西棒棒糖墙", tag:"必拍", tagCls:"", desc:"7.6万颗棒棒糖拼出周杰伦《范特西》专辑封面，官方路径的第一站打卡，杰迷狂喜。", tip:"凑近看全是真棒棒糖，退远了封面才完整，两个距离各拍一张。"},
-  {floor:"M1", id:"noodle", icon:"🍜", name:"泡面之城", tag:"必拍", tagCls:"", desc:"3500多种泡面铺满整面墙，从红烧牛肉面到各国限定款，密密麻麻全是视觉冲击。", tip:"找找你家乡的那一款，顺手带一包没吃过的地域限定。"},
-  {floor:"M1", id:"global", icon:"🌍", name:"全球零食站", tag:"必逛", tagCls:"shop", desc:"一次性解锁近20个国家的可乐和多口味乐事薯片，薯片墙就在这一带。", tip:"挑一瓶没喝过的国家限定可乐，后面试吃区配着喝。"},
+  {floor:"M1", id:"tunnel", photo:"assets/snack-tunnel.jpg", icon:"🌈", name:"零食长廊 · 彩虹隧道", tag:"入口", tagCls:"go", desc:"进门第一眼就是它，两侧和头顶铺满膨化食品包装，像穿过时空隧道进王国。", tip:"光线最好的一站，广角站在正中间拍纵深，开篇大片。"},
+  {floor:"M1", id:"jay", photo:"assets/lollipop-wall.jpg", icon:"🎤", name:"范特西棒棒糖墙", tag:"必拍", tagCls:"", desc:"7.6万颗棒棒糖拼出周杰伦《范特西》专辑封面，官方路径的第一站打卡，杰迷狂喜。", tip:"凑近看全是真棒棒糖，退远了封面才完整，两个距离各拍一张。"},
+  {floor:"M1", id:"noodle", photo:"assets/noodle-city.jpg", icon:"🍜", name:"泡面之城", tag:"必拍", tagCls:"", desc:"3500多种泡面铺满整面墙，从红烧牛肉面到各国限定款，密密麻麻全是视觉冲击。", tip:"找找你家乡的那一款，顺手带一包没吃过的地域限定。"},
+  {floor:"M1", id:"global", photo:"assets/snack-wall.jpg", icon:"🌍", name:"全球零食站", tag:"必逛", tagCls:"shop", desc:"一次性解锁近20个国家的可乐和多口味乐事薯片，薯片墙就在这一带。", tip:"挑一瓶没喝过的国家限定可乐，后面试吃区配着喝。"},
   {floor:"M1", id:"bread", icon:"🍞", name:"面包墙", tag:"必拍", tagCls:"", desc:"一整面墙的巨型面包，凑近还能闻到香气，视觉和嗅觉一起暴击。", tip:"和薯片墙是邻居，一次拍完不用回头。"},
   {floor:"M1", id:"cart", icon:"🛒", name:"巨型购物车", tag:"必拍", tagCls:"", desc:"堆满巨型零食模型的购物车，站在旁边一秒穿越到小人国。", tip:"蹲下仰拍，反差感最强。"},
-  {floor:"M1", id:"ip", icon:"🧸", name:"品牌IP乐园", tag:"必拍", tagCls:"", desc:"MM豆、旺旺、盼盼等60多个零食品牌IP人偶和装置集合，童年回忆大集合。", tip:"找你小时候最爱吃的那个品牌合影。"},
-  {floor:"M2", id:"big", icon:"🧋", name:"零食很大", tag:"必拍", tagCls:"", desc:"1米高的巨型零食和巨型饮品装置，人站在旁边显得特别小，错位照随便拍。", tip:"和下一站「零食很小」是尺度反差组合，连着逛。"},
+  {floor:"M1", id:"ip", photo:"assets/brand-wall.jpg", icon:"🧸", name:"品牌IP乐园", tag:"必拍", tagCls:"", desc:"MM豆、旺旺、盼盼等60多个零食品牌IP人偶和装置集合，童年回忆大集合。", tip:"找你小时候最爱吃的那个品牌合影。"},
+  {floor:"M2", id:"big", photo:"assets/giant-drinks.jpg", icon:"🧋", name:"零食很大", tag:"必拍", tagCls:"", desc:"1米高的巨型零食和巨型饮品装置，人站在旁边显得特别小，错位照随便拍。", tip:"和下一站「零食很小」是尺度反差组合，连着逛。"},
   {floor:"M2", id:"small", icon:"🔍", name:"零食很小", tag:"必逛", tagCls:"shop", desc:"拇指大小的迷你零食挂件，精致到想全部带走，适合当纪念品。", tip:"挑一个最小的，和刚才的巨型零食拼一张对比图。"},
-  {floor:"M2", id:"pipes", icon:"🍬", name:"多巴胺糖果管道", tag:"必拍", tagCls:"", desc:"34根透明管道装着约50万颗糖果，五彩斑斓，梦幻又治愈。", tip:"站在管道下方仰拍，糖果像瀑布一样落下来。"},
+  {floor:"M2", id:"pipes", photo:"assets/candy-pipes.jpg", icon:"🍬", name:"多巴胺糖果管道", tag:"必拍", tagCls:"", desc:"34根透明管道装着约50万颗糖果，五彩斑斓，梦幻又治愈。", tip:"站在管道下方仰拍，糖果像瀑布一样落下来。"},
   {floor:"M2", id:"taste", icon:"😋", name:"试吃区", tag:"必吃", tagCls:"eat", desc:"全天候试吃，全球零食先尝后买，只带嘴巴也能吃遍王国。", tip:"空腹来！试吃一圈基本半饱，好吃的再回头拿。"},
   {floor:"M2", id:"museum", icon:"🏛️", name:"零食博物馆", tag:"必逛", tagCls:"shop", desc:"零食历史和老包装展陈，看看小时候吃的那包还在不在。", tip:"适合慢慢逛，拍照记得关闪光灯。"},
   {floor:"M2", id:"game", icon:"🀄", name:"雀神争霸赛 · 文创区", tag:"必逛", tagCls:"shop", desc:"互动游戏区加零食主题文创，逛到最后停下来玩一把，顺手带件纪念品。", tip:"打卡盖章兑换周边也留意这一带。"},
@@ -316,6 +299,7 @@ function render(){
           <div>
             <h3>${s.name}<span class="tag ${s.tagCls}">${s.tag}</span></h3>
             <p>${s.desc}</p>
+            ${s.photo ? `<img class="photo" src="${s.photo}" alt="${s.name}实拍" loading="lazy">` : ""}
             <div class="tip">💡 ${s.tip}</div>
             <div class="checkline">${done[s.id] ? "✅ 已打卡 · 再点取消" : "👆 点这里盖章打卡"}</div>
           </div>
