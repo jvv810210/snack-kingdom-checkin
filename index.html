@@ -168,6 +168,8 @@
   }
   .toast.show{transform:translate(-50%,0)}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <canvas id="confetti"></canvas>
@@ -213,8 +215,8 @@
   <section class="map-card">
     <h2>📍 地图路线 · 怎么去</h2>
     <p class="map-sub">长沙芙蓉广场西南角 · 五一大道与芙蓉中路立交桥下 · 地铁2号线芙蓉广场站</p>
-    <a href="https://uri.amap.com/search?keyword=%E9%9B%B6%E9%A3%9F%E7%8E%8B%E5%9B%BD%20%E9%95%BF%E6%B2%99%E8%8A%99%E8%93%89%E5%B9%BF%E5%9C%BA&amp;city=%E9%95%BF%E6%B2%99" target="_blank" rel="noopener"><img class="geo-map" src="assets/amap.jpg" alt="高德地图：零食王国在芙蓉广场西南角" loading="lazy"></a>
-    <p class="map-sub">高德地图样式 · 点地图或下方按钮打开高德导航</p>
+    <div id="amap" class="geo-map"></div>
+    <p class="map-sub">高德地图 · 双指缩放、拖动查看 · 红图钉是零食王国</p>
     <div class="nav-btns">
       <a href="https://uri.amap.com/search?keyword=%E9%9B%B6%E9%A3%9F%E7%8E%8B%E5%9B%BD%20%E9%95%BF%E6%B2%99%E8%8A%99%E8%93%89%E5%B9%BF%E5%9C%BA&amp;city=%E9%95%BF%E6%B2%99" target="_blank" rel="noopener">🧭 高德地图导航</a>
       <a class="qq" href="https://apis.map.qq.com/uri/v1/search?keyword=%E9%9B%B6%E9%A3%9F%E7%8E%8B%E5%9B%BD&amp;region=%E9%95%BF%E6%B2%99" target="_blank" rel="noopener">🗺️ 腾讯地图导航</a>
@@ -270,12 +272,12 @@ const SPOTS = [
   {floor:"M1", id:"cart", photo:"assets/giant-cart.jpg", icon:"🛒", name:"巨型购物车", tag:"必拍", tagCls:"", desc:"堆满巨型零食模型的购物车，站在旁边一秒穿越到小人国。", tip:"蹲下仰拍，反差感最强。"},
   {floor:"M1", id:"ip", photo:"assets/brand-wall.jpg", icon:"🧸", name:"品牌IP乐园", tag:"必拍", tagCls:"", desc:"MM豆、旺旺、盼盼等60多个零食品牌IP人偶和装置集合，童年回忆大集合。", tip:"找你小时候最爱吃的那个品牌合影。"},
   {floor:"M2", id:"big", photo:"assets/giant-drinks.jpg", icon:"🧋", name:"零食很大", tag:"必拍", tagCls:"", desc:"1米高的巨型零食和巨型饮品装置，人站在旁边显得特别小，错位照随便拍。", tip:"和下一站「零食很小」是尺度反差组合，连着逛。"},
-  {floor:"M2", id:"small", icon:"🔍", name:"零食很小", tag:"必逛", tagCls:"shop", desc:"拇指大小的迷你零食挂件，精致到想全部带走，适合当纪念品。", tip:"挑一个最小的，和刚才的巨型零食拼一张对比图。"},
+  {floor:"M2", id:"small", photo:"assets/snack-small.jpg", icon:"🔍", name:"零食很小", tag:"必逛", tagCls:"shop", desc:"拇指大小的迷你零食挂件，精致到想全部带走，适合当纪念品。", tip:"挑一个最小的，和刚才的巨型零食拼一张对比图。"},
   {floor:"M2", id:"pipes", photo:"assets/candy-pipes.jpg", icon:"🍬", name:"多巴胺糖果管道", tag:"必拍", tagCls:"", desc:"34根透明管道装着约50万颗糖果，五彩斑斓，梦幻又治愈。", tip:"站在管道下方仰拍，糖果像瀑布一样落下来。"},
   {floor:"M2", id:"taste", photo:"assets/tasting.jpg", icon:"😋", name:"试吃区", tag:"必吃", tagCls:"eat", desc:"全天候试吃，全球零食先尝后买，只带嘴巴也能吃遍王国。", tip:"空腹来！试吃一圈基本半饱，好吃的再回头拿。"},
-  {floor:"M2", id:"museum", icon:"🏛️", name:"零食博物馆", tag:"必逛", tagCls:"shop", desc:"零食历史和老包装展陈，看看小时候吃的那包还在不在。", tip:"适合慢慢逛，拍照记得关闪光灯。"},
-  {floor:"M2", id:"game", icon:"🀄", name:"雀神争霸赛 · 文创区", tag:"必逛", tagCls:"shop", desc:"互动游戏区加零食主题文创，逛到最后停下来玩一把，顺手带件纪念品。", tip:"打卡盖章兑换周边也留意这一带。"},
-  {floor:"M2", id:"exit", icon:"🚇", name:"出口直达地铁", tag:"收官", tagCls:"go", desc:"逛完不用原路返回，出口直接连通地铁站，拎着战利品无缝撤退。", tip:"结账前先确认袋子够装，3.5万款真的很容易买多。"}
+  {floor:"M2", id:"museum", photo:"assets/museum.jpg", icon:"🏛️", name:"零食博物馆", tag:"必逛", tagCls:"shop", desc:"零食历史和老包装展陈，看看小时候吃的那包还在不在。", tip:"适合慢慢逛，拍照记得关闪光灯。"},
+  {floor:"M2", id:"game", photo:"assets/mahjong-game.jpg", icon:"🀄", name:"雀神争霸赛 · 文创区", tag:"必逛", tagCls:"shop", desc:"互动游戏区加零食主题文创，逛到最后停下来玩一把，顺手带件纪念品。", tip:"打卡盖章兑换周边也留意这一带。"},
+  {floor:"M2", id:"exit", photo:"assets/exit-gate.jpg", icon:"🚇", name:"出口直达地铁", tag:"收官", tagCls:"go", desc:"逛完不用原路返回，出口直接连通地铁站，拎着战利品无缝撤退。", tip:"结账前先确认袋子够装，3.5万款真的很容易买多。"}
 ];
 const KEY = "snackKingdomCheckinV1";
 let done = {};
@@ -372,6 +374,15 @@ document.getElementById("btnShare").onclick = async () => {
 };
 
 render();
+
+(function(){
+  var el=document.getElementById("amap");
+  if(!el||typeof L==="undefined"){ if(el) el.innerHTML='<img src="assets/amap.jpg" style="width:100%;height:100%;object-fit:cover" alt="零食王国位置地图">'; return; }
+  var map=L.map("amap",{scrollWheelZoom:true}).setView([28.1962,112.9820],16);
+  L.tileLayer("https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
+    {subdomains:["1","2","3","4"],maxZoom:18,attribution:"© 高德地图"}).addTo(map);
+  L.marker([28.1962,112.9820]).addTo(map).bindPopup("<b>零食王国</b><br>芙蓉广场西南角 · 2号线芙蓉广场站3号口步行约300米").openPopup();
+})();
 </script>
 </body>
 </html>
